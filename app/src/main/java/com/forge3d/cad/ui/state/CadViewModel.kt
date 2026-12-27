@@ -409,7 +409,11 @@ class CadViewModel(application: Application) : AndroidViewModel(application) {
                     mesh = mesh,
                     colorRgb = nextColor()
                 )
-                mutateObjects(_uiState.value.objects + obj, setOf(obj.id), "Imported $fileName (${mesh.triangleCount} tris)")
+                mutateObjects(
+                    _uiState.value.objects + obj,
+                    setOf(obj.id),
+                    toast = "Imported $fileName (${mesh.triangleCount} tris)"
+                )
             }.onFailure { err ->
                 _uiState.update { it.copy(statusMessage = "STL Import error: ${err.message}") }
             }
@@ -429,7 +433,11 @@ class CadViewModel(application: Application) : AndroidViewModel(application) {
                     mesh = mesh,
                     colorRgb = nextColor()
                 )
-                mutateObjects(_uiState.value.objects + obj, setOf(obj.id), "Imported $fileName")
+                mutateObjects(
+                    _uiState.value.objects + obj,
+                    setOf(obj.id),
+                    toast = "Imported $fileName"
+                )
             }.onFailure { err ->
                 _uiState.update { it.copy(statusMessage = "OBJ Import error: ${err.message}") }
             }
@@ -476,7 +484,7 @@ class CadViewModel(application: Application) : AndroidViewModel(application) {
             mutateObjects(
                 _uiState.value.objects + obj,
                 setOf(obj.id),
-                "Extruded ${bp.fileName} (${bp.extrudeHeightMm.toInt()} mm)"
+                toast = "Extruded ${bp.fileName} (${bp.extrudeHeightMm.toInt()} mm)"
             )
         }
     }

@@ -132,7 +132,7 @@ fun CadEditorScreen(viewModel: CadViewModel = viewModel()) {
                 )
 
                 // Collapsible Bottom Tool Sheet
-                AnimatedVisibility(
+                androidx.compose.animation.AnimatedVisibility(
                     visible = state.activeTab != null,
                     enter = slideInVertically { it } + fadeIn(),
                     exit = slideOutVertically { it } + fadeOut(),
