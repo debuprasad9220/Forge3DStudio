@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- Require OpenGL ES 3.2 for hardware-accelerated CAD rendering -->
+    <!-- Prefer OpenGL ES 3.x without blocking install on ES 3.0/3.1 devices -->
     <uses-feature
-        android:glEsVersion="0x00030002"
-        android:required="true" />
+        android:glEsVersion="0x00030000"
+        android:required="false" />
 
     <!-- Note: Scoped Storage / Storage Access Framework (SAF) requires zero broad storage permissions on API 26-37. -->
 
